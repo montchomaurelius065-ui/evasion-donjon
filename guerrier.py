@@ -22,5 +22,5 @@ class Guerrier(Personnage):
 
     def subir_degats(self, degats: int) -> None:
        degats_reel=degats-armure # : l'armure réduit les dégâts de self._armure (jamais de dégâts négatifs !),
-        # puis on appelle la méthode du parent : super().subir_degats(degats_reel)
-        pass
+     super().subir_degats(degats_reel)  # puis on appelle la méthode du parent
+    pass
