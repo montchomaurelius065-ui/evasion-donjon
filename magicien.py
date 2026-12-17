@@ -5,14 +5,20 @@ class Magicien(Personnage):
     """Lance une boule de feu (12 dégâts, coûte 5 de mana). Sans assez de mana : coup de bâton (2 dégâts)."""
 
     def __init__(self, nom: str, pv: int, mana: int) -> None:
-        # À COMPLÉTER : attributs _mana et _mana_max (le mana de départ est aussi le maximum)
+       self.nom: str=nom
+       self.pv:  int=pv
+       self.mana: int=mana # À COMPLÉTER : attributs _mana et _mana_max (le mana de départ est aussi le maximum)
         pass
 
     def get_mana(self) -> int:
-        # À COMPLÉTER
+        return self._mana # À COMPLÉTER
         pass
 
     def attaquer(self) -> int:
+        if self._mana >=5:
+        	self._mana = self._mana-5
+        	return 12
+        return 2
         # À COMPLÉTER
         pass
 
