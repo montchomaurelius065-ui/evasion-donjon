@@ -1,7 +1,7 @@
 """Tests : lancer « python tests.py ». À compléter avec VOS propres tests (au moins un par classe)."""
 from guerrier import Guerrier
 from magicien import Magicien
-
+from archer import Archer 
 print("avec Conan")
 conan = Guerrier("Conan", 40, 6)
 conan.subir_degats(5)
@@ -28,7 +28,14 @@ if merlin.get_mana() != 12:
 
 # À COMPLÉTER : des tests pour Archer, Monstre, Labyrinthe...
 # ...
-
+print("avec Amane")
+amane = Archer("Amane", 40, 0.85 , 15 )
+if amane.attaquer() != 15:
+    print("KO")
+if amane.attaquer() != 2: # sans flèches
+    print("KO") 
+if amane.get_fleches() != 15:
+    print("KO") 
 
 # Jalon 2 : enlever les # devant les lignes suivantes
 # print("Jalon 2")
