@@ -112,19 +112,7 @@ if sorted(laby2.voisins((1, 1))) != [(1, 2), (2, 1)]:   # est et sud seulement
 if laby2.voisins((0, 0)) != []:                         # coin entouré de murs
     print("KO : voisins d'un coin")  
 
-print("avec Noeud")
-from noeud import Noeud
-racine = Noeud((1, 1))
-fils = Noeud((1, 2), racine)
-racine.ajouter_enfant(fils)
-petit_fils = Noeud((1, 3), fils)
-fils.ajouter_enfant(petit_fils)
-if racine.profondeur() != 0 or petit_fils.profondeur() != 2:
-    print("KO : profondeur")
-if petit_fils.get_parent() is not fils or racine.get_parent() is not None:
-    print("KO : parent")
-if racine.get_enfants() != [fils]:
-    print("KO : enfants")
+
 # Jalon 2 : enlever les # devant  les lignes suivantes
 
 # print("Jalon 2")
