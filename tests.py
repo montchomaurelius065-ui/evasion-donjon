@@ -105,7 +105,13 @@ if laby.get_case(1, 3) != ".":
 laby.vider_case(0, 0)                  # ne doit pas planter
 laby.vider_case(100, 100)              # ne doit pas planter non plus    
         
-    
+print("avec voisins")
+laby2 = Labyrinthe("niveaux/test.txt")
+if sorted(laby2.voisins((1, 1))) != [(1, 2), (2, 1)]:   # est et sud seulement
+    print("KO : voisins du départ")
+if laby2.voisins((0, 0)) != []:                         # coin entouré de murs
+    print("KO : voisins d'un coin")  
+
 # Jalon 2 : enlever les # devant  les lignes suivantes
 
 # print("Jalon 2")
