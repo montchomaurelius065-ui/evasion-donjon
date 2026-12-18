@@ -35,7 +35,12 @@ class Labyrinthe:
         self._depart: tuple[int, int] = (0, 0)
         # À COMPLÉTER : chercher la case DEPART ("H") dans la grille, mémoriser sa position
         # dans self._depart, et la remplacer par un couloir (VIDE)
-        
+        for l in range(len(self._grille)):
+            for c in range(len(self._grille[l])):
+                if self._grille[l][c] == DEPART:
+                    self._depart = (l, c)
+                    self._grille[l][c] = VIDE
+                    
 
     def get_depart(self) -> tuple[int, int]:
         return self._depart
@@ -53,21 +58,45 @@ class Labyrinthe:
     def vider_case(self, l: int, c: int) -> None:
         """La case devient un couloir (monstre vaincu, potion bue)."""
         # À COMPLÉTER
-        if 0 < l < len(self._grille) and 0 < c < len(self._grille) :
+        if 0 <= l < len(self._grille) and 0 <= c < len(self._grille) :
             self._grille[l][c] = VIDE 
+            
 
     def decrire(self, position: tuple[int, int]) -> None:
         """Vue du héros, qui ne voit que immédiatement autour de sa case. Exemple d'affichage :
         Les passages possibles sont : nord, sud."""
         # À COMPLÉTER : pour chaque touche de DIRECTIONS, regarder si la case voisine est un mur
-        pass
+        l , c = position 
+        passages_possibles: list[str] = []
+        for (nom_direction, dl, dc) in DIRECTIONS.items():
+            if self.get_case(l + dl, c + dc) != MUR:
+                passages_possibles.append(nom_direction)
+            if passages_possibles:
+                print("Les passages possibles sont :" + ", ".join(passages_possibles) )
+            else :
+                print("Aucun passage possible")
+                
 
     def afficher(self, position_heros: tuple[int, int]) -> None:
         """Vue du héros, en mode lumière : affichage de toute la carte, en couleur (héros @ en vert, monstres en rouge...)."""
         # À COMPLÉTER. Exemple d'utilisation de colorama :
         #     print(Fore.RED + "G" + Style.RESET_ALL)       # G en rouge, puis retour à la normale
         # Astuce : construire chaque ligne dans une chaîne de caractères (str), puis l'afficher avec print.
-        pass
+        for l in range(len(self._grille)):
+            ligne = ""
+            for c in range(len(self._grille[l])):
+                case = self._grille[l][c]
+                if (l, c) == position_heros:
+                    ligne += Fore.GREEN + "@" + Style.RESET_ALL
+                elif case == MUR:
+                    ligne += Fore.WHITE + "#" + Style.RESET_ALL
+                elif case == POTION:
+                    ligne += Fore.BLUE + "P" + Style.RESET_ALL
+                elif case in ["G", "K", "D"]:
+                    ligne += Fore.RED + case + Style.RESET_ALL
+                else:
+                    ligne += case
+            print(ligne)
 
     # ---------------- Jalon 2 ----------------
 
