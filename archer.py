@@ -25,16 +25,16 @@ class Archer(Personnage):
         # - sans flèche : coup de dague, 2 dégâts
         # - sinon : on consomme une flèche ; le tir touche (10 dégâts) si random.random() < dextérité,
         #   sinon il est raté (0 dégât)
-        if self.fleches == 0 :
+        if self._fleches == 0 :
             return 2
-        else :
-            if random.random() <= self.dexterite :
+        self._fleches -= 1
+        if random.random() < self._dexterite :
                 return 10
-            return 0
+        return 0
         
 
     def __str__(self) -> str:
         # Exemple : "Robin (40/40 PV) [15 flèches]"  ->  super().__str__() donne déjà le début !
         # À COMPLÉTER
-        return f"{self._nom} ({self._pv}/{self._pv_max} PV)"
+        return f"{super().__str__()} ({self._fleches}fleches)"
         

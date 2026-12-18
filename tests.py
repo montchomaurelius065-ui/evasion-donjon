@@ -2,7 +2,7 @@
 from guerrier import Guerrier
 from magicien import Magicien
 from archer import Archer 
-from monstre import Monstre 
+from monstre import Monstre, creer_monstre 
 
 
 print("avec Conan")
@@ -35,21 +35,42 @@ if merlin.get_mana() != 12:
 # ...
 print("avec Amane")
 amane = Archer("Amane", 40, 0.85 , 15 )
-if amane.attaquer() != 15:
-    print("KO")
 if amane.attaquer() != 2: # sans flèches
     print("KO") 
+if amane.get_fleches() != 0:
+    print("KO")
 if amane.get_fleches() != 15:
     print("KO") 
     
-print("avec Gobelin")
-gobelin = Monstre("Gobelin",10 ,1 ,4 )
-if 0 < gobelin.attaquer() >= 4:
+print("avec Monstre")
+gobelin = creer_monstre("G")
+if gobelin.get_degats_max() != 4:
     print("K0")
-
-
-
-# Jalon 2 : enlever les # devant les lignes suivantes
+for _ in range(50):
+    degats = gobelin.attaquer()
+    if degats < 1 or degats > 4:
+        print("KO")
+        
+squelette = creer_monstre("K") 
+if squelette.get_degats_max() !=6:
+    print("KO")
+for _ in range(50):
+    degats = squelette.attaquer()
+    if degats < 2 or degats > 6:
+        print("KO")
+        
+        
+dragon = creer_monstre("D")        
+if dragon.get_degats_max() != 9:
+    print("KO")
+for _ in range(50):
+    degats = dragon.attaquer()
+    if degats < 4 or degats > 9:
+        print("KO")
+        
+        
+    
+# Jalon 2 : enlever les # devant  les lignes suivantes
 # print("Jalon 2")
 # from labyrinthe import Labyrinthe
 # from agent import Agent
