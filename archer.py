@@ -36,5 +36,5 @@ class Archer(Personnage):
     def __str__(self) -> str:
         # Exemple : "Robin (40/40 PV) [15 flèches]"  ->  super().__str__() donne déjà le début !
         # À COMPLÉTER
-        return f"{super().__str__()} ({self._fleches}fleches)"
+       return f"{super().__str__()} [{self._fleches} flèches]"
         

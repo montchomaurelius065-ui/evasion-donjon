@@ -33,23 +33,25 @@ if merlin.get_mana() != 12:
 
 # À COMPLÉTER : des tests pour Archer, Monstre, Labyrinthe...
 # ...
-print("avec Amane")
-amane = Archer("Amane", 40, 0.85 , 15 )
-if amane.attaquer() != 2: # sans flèches
-    print("KO") 
-if amane.get_fleches() != 0:
+print("avec Robin")
+robin = Archer("Robin", 40, 1.0, 2)        # dextérité 1 : il touche toujours
+if robin.attaquer() != 10:
     print("KO")
-if amane.get_fleches() != 15:
-    print("KO") 
+if robin.get_fleches() != 1:
+    print("KO")
+robin.attaquer()                            # il n'a plus de flèche
+if robin.attaquer() != 2:                   # coup de dague
+    print("KO")
+if str(robin) != "Robin (40/40 PV) [0 flèches]":
+    print("KO")
     
 print("avec Monstre")
 gobelin = creer_monstre("G")
 if gobelin.get_degats_max() != 4:
-    print("K0")
-<<<<<<< HEAD
+    print("KO")
 
-from jeu import combat
-from monstre import creer_monstre
+
+
 conan2 = Guerrier("Conan", 40, 6)
 if combat(conan2, creer_monstre("G")) != True:
     print("KO")
@@ -59,8 +61,8 @@ faible = Guerrier("Faible", 1, 1)
 if combat(faible, creer_monstre("D")) != False:   # le dragon tue un héros à 1 PV
     print("KO")
 
-# Jalon 2 : enlever les # devant les lignes suivantes
-=======
+
+
 for _ in range(50):
     degats = gobelin.attaquer()
     if degats < 1 or degats > 4:

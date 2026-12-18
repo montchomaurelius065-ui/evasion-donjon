@@ -18,7 +18,7 @@ class Monstre(Personnage):
 
     def attaquer(self) -> int:
         # À COMPLÉTER : un nombre entier au hasard entre degats_min et degats_max -> random.randint(a, b)
-        degats = random.randint(self._degats_min, self._degats_max)
+       return random.randint(self._degats_min, self._degats_max)
 
 # Le bestiaire : symbole sur la carte -> (nom, PV, dégâts min, dégâts max)
 BESTIAIRE: dict[str, tuple[str, int, int, int]] = {
