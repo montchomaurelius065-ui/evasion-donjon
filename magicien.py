@@ -23,7 +23,7 @@ class Magicien(Personnage):
 
     def boire_potion(self) -> None:
        super().boire_potion() 
-       self._mana = self.mana_max
+       self._mana = self._mana_max
    
     
 
