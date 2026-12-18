@@ -47,7 +47,16 @@ gobelin = Monstre("Gobelin",10 ,1 ,4 )
 if 0 < gobelin.attaquer() >= 4:
     print("K0")
 
-
+from jeu import combat
+from monstre import creer_monstre
+conan2 = Guerrier("Conan", 40, 6)
+if combat(conan2, creer_monstre("G")) != True:
+    print("KO")
+if not 38 <= conan2.get_pv() <= 40:   # le gobelin riposte une seule fois, 0 à 2 PV perdus
+    print("KO")
+faible = Guerrier("Faible", 1, 1)
+if combat(faible, creer_monstre("D")) != False:   # le dragon tue un héros à 1 PV
+    print("KO")
 
 # Jalon 2 : enlever les # devant les lignes suivantes
 # print("Jalon 2")
