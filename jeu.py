@@ -16,10 +16,6 @@ def combat(heros: Personnage, monstre: Personnage) -> bool:
     (isinstance(heros, Guerrier) dit si le héros est un Guerrier ; get_armure() donne son armure)."""
     print(f"*** {heros} affronte {monstre} ! ***")
     while heros.est_vivant() and monstre.est_vivant():
-        degats = heros.attaquer() monstre.subir_degats(degats)
-        def combat(heros: Personnage, monstre: Personnage) -> bool:
-    print(f"*** {heros} affronte {monstre} ! ***")      # déjà écrit
-    while heros.est_vivant() and monstre.est_vivant():
         # ---- 1. le héros frappe ----
         degats = heros.attaquer()
         monstre.subir_degats(degats)
@@ -55,16 +51,13 @@ def entrer_case(heros: Personnage, labyrinthe: Labyrinthe, position: tuple[int, 
     - sinon (couloir, sortie) : il entre."""
     l, c = position
     case = labyrinthe.get_case(l, c)
-    def entrer_case(heros, labyrinthe, position) -> bool:
-    l, c = position                                  # déjà écrit
-    case = labyrinthe.get_case(l, c)                 # déjà écrit
 
     if case == MUR:                                  # un mur
         print("Aïe, un mur !")
         return False
 
     if case in BESTIAIRE:                            # un monstre : G, K ou D
-        monstre = creer_monstre()
+        monstre = creer_monstre(case)
         if combat(heros, monstre):
             labyrinthe.vider_case(l, c)          # le monstre vaincu disparaît
             return True

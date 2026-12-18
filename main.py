@@ -21,8 +21,11 @@ def choisir_heros() -> Personnage:
     Héros conseillés : Guerrier(nom, 40, 6), Archer(nom, 40, 0.85, 15), Magicien(nom, 30, 40)."""
     choix = choisir("Votre héros : 1. Guerrier   2. Archer   3. Magicien\n> ", ["1", "2", "3"])
     nom = input("Son nom : ").strip()
-    # À COMPLÉTER
-    pass
+    if choix == "1":
+        return Guerrier(nom, 40, 6)
+    if choix == "2":
+        return Archer(nom,40, 0.85, 15)
+    return Magicien(nom, 30, 40 )
 
 
 def jouer(heros: Personnage, labyrinthe: Labyrinthe, lumiere: bool) -> None:
@@ -35,7 +38,33 @@ def jouer(heros: Personnage, labyrinthe: Labyrinthe, lumiere: bool) -> None:
       - si le héros est entré : il change de position ; si c'est la SORTIE -> VICTOIRE !
     Si le héros meurt : GAME OVER."""
     position = labyrinthe.get_depart()
-    # À COMPLÉTER
+    while heros.est_vivant():
+        # ---- 1. affichage ----
+        if lumiere:
+            labyrinthe.afficher(position)
+        else:
+            labyrinthe.decrire(position)
+        print(heros)
+
+        # ---- 2. lecture de la touche ----
+        touche = choisir("Déplacement (z/q/s/d), x pour quitter : ", list(DIRECTIONS) + ["x"])
+        if touche == "x":
+            print("Vous quittez le donjon.")
+            return
+
+        # ---- 3. case de destination ----
+        nom_direction, dl, dc = DIRECTIONS[touche]
+        destination = (position[0] + dl, position[1] + dc)
+
+        # ---- 4. on tente d'entrer ----
+        if entrer_case(heros, labyrinthe, destination):
+            position = destination
+            if labyrinthe.get_case(position[0], position[1]) == SORTIE:   # la sortie
+                print("VICTOIRE !")
+                return
+
+    # on arrive ici seulement si le héros est mort
+    print("GAME OVER")
 
 
 def main() -> None:

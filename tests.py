@@ -3,6 +3,9 @@ from guerrier import Guerrier
 from magicien import Magicien
 from archer import Archer 
 from monstre import Monstre, creer_monstre 
+from jeu import combat
+from jeu import combat, entrer_case
+from labyrinthe import Labyrinthe
 
 
 print("avec Conan")
