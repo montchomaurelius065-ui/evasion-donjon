@@ -14,13 +14,12 @@ class Guerrier(Personnage):
 
     def get_armure(self) -> int:
         return self._armure
-        pass
+        
 
     def attaquer(self) -> int:
         return self._force # le guerrier inflige autant de dégat que sa force il faut donc retourner force
-        pass
+        
 
     def subir_degats(self, degats: int) -> None:
-       degats_reel=degats-armure # : l'armure réduit les dégâts de self._armure (jamais de dégâts négatifs !),
-        # puis on appelle la méthode du parent : super().subir_degats(degats_reela)
-        pass
+        degats_reel = max(0, degats - self._armure)   # l'armure absorbe, jamais de dégâts négatifs
+        super().subir_degats(degats_reel)             # le parent retire les PV
