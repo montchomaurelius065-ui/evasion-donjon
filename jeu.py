@@ -22,7 +22,7 @@ def combat(heros: Personnage, monstre: Personnage) -> bool:
     while heros.est_vivant() and monstre.est_vivant():
         # ---- 1. le héros frappe ----
         degats = heros.attaquer()
-        monstre.subir_degats(...)
+        monstre.subir_degats(degats)
         texte = f"  {heros.get_nom()} inflige {degats} dégâts -> {monstre}"
         if not monstre.est_vivant():
             texte = texte + " mort !"
@@ -33,12 +33,12 @@ def combat(heros: Personnage, monstre: Personnage) -> bool:
             degats = monstre.attaquer()
             if isinstance(heros, Guerrier):
                 bloques = min(degats, heros.get_armure())
-                perdus = ...                       # dégâts - points bloqués
-                heros.subir_degats(...)
+                perdus =    degats - bloques                 # dégâts - points bloqués
+                heros.subir_degats(degats)
                 texte = (f"  {monstre.get_nom()} inflige {degats} dégâts - {bloques} bloqués "
                          f"par l'armure = {perdus} PV perdus -> {heros}")
             else:
-                heros.subir_degats(...)
+                heros.subir_degats(degats)
                 texte = f"  {monstre.get_nom()} inflige {degats} dégâts -> {heros}"
             if not heros.est_vivant():
                 texte = texte + " mort !"
@@ -59,21 +59,21 @@ def entrer_case(heros: Personnage, labyrinthe: Labyrinthe, position: tuple[int, 
     l, c = position                                  # déjà écrit
     case = labyrinthe.get_case(l, c)                 # déjà écrit
 
-    if case == ...:                                  # un mur
+    if case == MUR:                                  # un mur
         print("Aïe, un mur !")
         return False
 
     if case in BESTIAIRE:                            # un monstre : G, K ou D
-        monstre = creer_monstre(...)
+        monstre = creer_monstre()
         if combat(heros, monstre):
-            labyrinthe.vider_case(..., ...)          # le monstre vaincu disparaît
+            labyrinthe.vider_case(l, c)          # le monstre vaincu disparaît
             return True
         return False                                 # le héros est mort : il n'entre pas
 
-    if case == ...:                                  # une potion
+    if case == POTION:                                  # une potion
         print("Vous buvez une potion !")
         heros.boire_potion()
-        labyrinthe.vider_case(..., ...)
+        labyrinthe.vider_case(l, c)
         return True
 
     return True                                      # couloir ou sortie

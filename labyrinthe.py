@@ -103,4 +103,4 @@ class Labyrinthe:
     def voisins(self, position: tuple[int, int]) -> list[tuple[int, int]]:
         """Les cases voisines (nord, sud, ouest, est) qui ne sont pas des murs."""
         # À COMPLÉTER au jalon 2
-        pass
+        
