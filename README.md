@@ -1,6 +1,6 @@
 # L'Évasion du Donjon
 
-Projet de MONTCHO Maurelius (A) et ADANTCHEDE Arthur (B) - TD13-16 Structures de données & Algorithmique, EIGSI
+Projet de MONTCHO Maurelius 50% et ADANTCHEDE Arthur 50% - TD13-16 Structures de données & Algorithmique, EIGSI
 
 ## Le jeu
 
