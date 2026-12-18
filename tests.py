@@ -2,6 +2,9 @@
 from guerrier import Guerrier
 from magicien import Magicien
 from archer import Archer 
+from monstre import Monstre 
+
+
 print("avec Conan")
 conan = Guerrier("Conan", 40, 6)
 conan.subir_degats(5)
@@ -36,6 +39,13 @@ if amane.attaquer() != 2: # sans flèches
     print("KO") 
 if amane.get_fleches() != 15:
     print("KO") 
+    
+print("avec Gobelin")
+gobelin = Monstre("Gobelin",10 ,1 ,4 )
+if 0 < gobelin.attaquer() >= 4:
+    print("K0")
+
+
 
 # Jalon 2 : enlever les # devant les lignes suivantes
 # print("Jalon 2")

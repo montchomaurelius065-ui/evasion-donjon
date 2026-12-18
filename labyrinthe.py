@@ -35,6 +35,7 @@ class Labyrinthe:
         self._depart: tuple[int, int] = (0, 0)
         # À COMPLÉTER : chercher la case DEPART ("H") dans la grille, mémoriser sa position
         # dans self._depart, et la remplacer par un couloir (VIDE)
+        
 
     def get_depart(self) -> tuple[int, int]:
         return self._depart
@@ -42,12 +43,18 @@ class Labyrinthe:
     def get_case(self, l: int, c: int) -> str:
         """Le contenu de la case (l, c). En dehors de la grille : on fait comme si c'était un mur."""
         # À COMPLÉTER
-        pass
+        if l < 0 or l >= len(self._grille):
+            return MUR
+        if c < 0 or c >= len(self._grille):
+            return MUR
+        return self._grille[l][c]          
+        
 
     def vider_case(self, l: int, c: int) -> None:
         """La case devient un couloir (monstre vaincu, potion bue)."""
         # À COMPLÉTER
-        pass
+        if 0 < l < len(self._grille) and 0 < c < len(self._grille) :
+            self._grille[l][c] = VIDE 
 
     def decrire(self, position: tuple[int, int]) -> None:
         """Vue du héros, qui ne voit que immédiatement autour de sa case. Exemple d'affichage :
