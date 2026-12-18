@@ -84,11 +84,27 @@ for _ in range(50):
     degats = dragon.attaquer()
     if degats < 4 or degats > 9:
         print("KO")
-        
+print("avec le labyrinthe de test")
+laby = Labyrinthe("niveaux/test.txt")
+if laby.get_depart() != (1, 1):
+    print("KO : le départ doit être (1, 1)")
+if laby.get_case(1, 1) != ".":
+    print("KO : le H doit être remplacé par un couloir")
+if laby.get_case(1, 3) != "G" or laby.get_case(2, 2) != "P" or laby.get_case(2, 4) != "D":
+    print("KO : G, P ou D mal placés")
+if laby.get_case(3, 6) != "S":
+    print("KO : la sortie doit être en (3, 6)")
+if laby.get_case(-1, 0) != "#" or laby.get_case(0, 100) != "#" or laby.get_case(100, 0) != "#":
+    print("KO : hors de la grille, c'est un mur")
+laby.vider_case(1, 3)
+if laby.get_case(1, 3) != ".":
+    print("KO : vider_case ne marche pas")
+laby.vider_case(0, 0)                  # ne doit pas planter
+laby.vider_case(100, 100)              # ne doit pas planter non plus    
         
     
 # Jalon 2 : enlever les # devant  les lignes suivantes
->>>>>>> 737aaf7b3a7fa3c86f7f04e4b3081655ee27ab97
+
 # print("Jalon 2")
 # from labyrinthe import Labyrinthe
 # from agent import Agent

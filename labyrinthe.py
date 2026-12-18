@@ -50,7 +50,7 @@ class Labyrinthe:
         # À COMPLÉTER
         if l < 0 or l >= len(self._grille):
             return MUR
-        if c < 0 or c >= len(self._grille):
+        if c < 0 or c >=  len(self._grille[l]):
             return MUR
         return self._grille[l][c]          
         
@@ -58,7 +58,7 @@ class Labyrinthe:
     def vider_case(self, l: int, c: int) -> None:
         """La case devient un couloir (monstre vaincu, potion bue)."""
         # À COMPLÉTER
-        if 0 <= l < len(self._grille) and 0 <= c < len(self._grille) :
+        if 0 <= l < len(self._grille) and 0 <= c <len(self._grille[l]):
             self._grille[l][c] = VIDE 
             
 
@@ -66,17 +66,16 @@ class Labyrinthe:
         """Vue du héros, qui ne voit que immédiatement autour de sa case. Exemple d'affichage :
         Les passages possibles sont : nord, sud."""
         # À COMPLÉTER : pour chaque touche de DIRECTIONS, regarder si la case voisine est un mur
-        l , c = position 
+        l, c = position
         passages_possibles: list[str] = []
-        for (nom_direction, dl, dc) in DIRECTIONS.items():
+        for nom_direction, dl, dc in DIRECTIONS.values():
             if self.get_case(l + dl, c + dc) != MUR:
-                passages_possibles.append(nom_direction)
-            if passages_possibles:
-                print("Les passages possibles sont :" + ", ".join(passages_possibles) )
-            else :
-                print("Aucun passage possible")
-                
-
+                 passages_possibles.append(nom_direction)
+        if passages_possibles:
+            print("Les passages possibles sont : " + ", ".join(passages_possibles))
+        else:
+             print("Aucun passage possible")
+    
     def afficher(self, position_heros: tuple[int, int]) -> None:
         """Vue du héros, en mode lumière : affichage de toute la carte, en couleur (héros @ en vert, monstres en rouge...)."""
         # À COMPLÉTER. Exemple d'utilisation de colorama :
